@@ -1,0 +1,48 @@
+# syntax=docker/sandbox-kit:3
+
+schemaVersion: "3"
+kind: mixin
+
+displayName: AI harness QoL improvements
+description: AI harness QoL improvements
+
+args:
+  opencode_explore_model:
+  opencode_cache_warming:
+    default: "true"
+    pattern: '^(true|false)$'
+  opencode_history_db_max_size:
+    default: "1g"
+    pattern: '^[0-9]+[kKmMgG]$'
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      runtime:
+        allow:
+          # Search engines used by OpenCode
+          - mcp.exa.ai:443
+          - mcp.firecrawl.dev:443
+          - search.parallel.ai:443
+          - api.tavily.com:443
+          - agent.tinyfish.ai:443
+
+  - type: com.docker.sandbox/volume@1
+    config:
+      path: /home/agent/.local/share/opencode-history
+      size: "${{ kit.args.opencode_history_db_max_size }}"
+      tmpfs: false
+      mode: "0700"
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Install AI harness improvements mixin
+          user: agent # when omitted, commands run as root
+          command: |
+            set -exo pipefail
+
+            cp /usr/local/share/ai-harness-improvements-mixin/opencode-cli.json ~/.config/opencode/cli.json
+            cp /usr/local/share/ai-harness-improvements-mixin/opencode.json ~/.config/opencode/opencode.json
+            sed -i 's|provider/explore-model-name|${{ kit.args.opencode_explore_model }}|' ~/.config/opencode/opencode.json
+            sed -i 's|"warming": true|"warming": ${{ kit.args.opencode_cache_warming }}|' ~/.config/opencode/opencode.json
