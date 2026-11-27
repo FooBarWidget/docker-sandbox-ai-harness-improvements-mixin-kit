@@ -22,7 +22,7 @@ Then in your `sbxenv.yaml`:
 ```yaml
 kits:
   # Replace 'v1.0.0' with the latest Git tag
-  - source: "git+https://github.com/FooBarWidget/docker-sandbox-ai-harness-improvements-mixin-kit.git#ref=v1.0.1"
+  - source: "git+https://github.com/FooBarWidget/docker-sandbox-ai-harness-improvements-mixin-kit.git#ref=v1.0.0"
     args:
       opencode_explore_model: "your-preferred-model" # required; example: openai/gpt-6-luna#medium
       opencode_cache_warming: "false" # default: true
