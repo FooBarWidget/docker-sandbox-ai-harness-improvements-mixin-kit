@@ -5,5 +5,8 @@
       "model": "provider/explore-model-name"
     }
   },
+  "worktree": {
+    "directory": "worktrees"
+  },
   "warming": true
 }

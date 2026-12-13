@@ -2,6 +2,7 @@ This is a Docker Sandbox mixin kit (v3) that provides quality-of-life improvemen
 
 - Auto mode by default
 - Network policy whitelists search providers
+- Place Git worktrees in the project mount directory by default instead of ~/.local, so that worktrees can be accessed more easily by the editor
 - Configures a cheaper model for exploration instead of the active model (which can be more expensive as well as overkill for the purpose)
   - Set `opencode_explore_model`
 - Configures cache warming
