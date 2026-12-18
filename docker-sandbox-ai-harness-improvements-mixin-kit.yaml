@@ -6,6 +6,9 @@ kind: mixin
 displayName: AI harness QoL improvements
 description: AI harness QoL improvements
 
+provides:
+  - "ai-harness-improvements@1"
+
 args:
   opencode_explore_model:
   opencode_cache_warming:
